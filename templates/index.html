@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>AI Agents Lab <span class="muted">/ RAG assistant</span></h1>
+    </div>
+    <div class="status" id="status">
+      <span class="chip" id="chip-ollama">checking Ollama...</span>
+      <span class="chip" id="chip-index">checking index...</span>
+    </div>
+  </header>
+
+  <p class="banner" id="mode-banner" hidden></p>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Documents</h2>
+        <ul id="documents" class="doc-list"><li class="muted">loading...</li></ul>
+        <div class="row">
+          <button id="reindex" class="ghost" type="button">Rebuild index</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Add a document</h2>
+        <form id="upload-form">
+          <input id="files" type="file" multiple accept=".txt,.md,.markdown,.pdf,.html,.htm" />
+          <button type="submit">Upload and index</button>
+        </form>
+        <p class="hint" id="upload-hint">PDF, Markdown, text or HTML. Max 10 MB per file.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Pipeline</h2>
+        <dl class="facts">
+          <dt>Provider</dt><dd>{{ provider }}</dd>
+          <dt>Chat model</dt><dd>{{ chat_label }}</dd>
+          <dt>Embeddings</dt><dd>{{ embed_label }}</dd>
+          <dt>Chunking</dt><dd>{{ settings.chunk_size }} / {{ settings.chunk_overlap }}</dd>
+          <dt>Retrieval</dt><dd>dense + MMR, k={{ settings.top_k }}</dd>
+        </dl>
+        <div class="row">
+          <button id="reset" class="ghost" type="button">New conversation</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="chat">
+      <div id="messages" class="messages">
+        <article class="message assistant">
+          <div class="bubble">
+            <p>Ask a question about the indexed documents. I retrieve the relevant passages first,
+            answer only from them, cite them with [1], and check my own answer before sending it.</p>
+          </div>
+        </article>
+      </div>
+
+      <form id="chat-form" class="composer">
+        <textarea id="question" rows="2" placeholder="Ask about the documents... (Enter to send, Shift+Enter for a new line)"></textarea>
+        <button type="submit" id="send">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

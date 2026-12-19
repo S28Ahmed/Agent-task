@@ -1,0 +1,22 @@
+# Web backend
+fastapi>=0.115
+uvicorn[standard]>=0.30
+jinja2>=3.1
+python-multipart>=0.0.9
+
+# Configuration
+python-dotenv>=1.0
+pydantic>=2.7
+
+# LangChain orchestration (chains, prompts, message history)
+langchain-core>=1.0
+langchain-text-splitters>=1.0
+
+# Local model inference + embeddings through Ollama.
+# Not needed for the Gemini provider: gemini.py uses urllib from the standard library.
+langchain-ollama>=1.0
+ollama>=0.6
+
+# Document loading (PDF) and the numpy vector index
+pypdf>=4.2
+numpy>=1.26
